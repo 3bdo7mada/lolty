@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>مهام آلاء — تحفيزي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; 
+      --card:#101828;
+      --accent1:#8b5cf6;
+      --accent2:#06b6d4;
+      --accent3:#ec4899;
+      --glass:rgba(255,255,255,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Tajawal',sans-serif;
+      background:linear-gradient(180deg,var(--bg),#071029 70%);
+      color:#e6eef8;
+      display:flex;align-items:center;justify-content:center;
+      min-height:100vh;padding:24px;position:relative;
+      overflow:hidden;
+    }
+    .container{
+      max-width:720px;width:100%;
+      background:linear-gradient(180deg,rgba(255,255,255,0.03),rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:32px;
+      box-shadow:0 12px 35px rgba(0,0,0,0.6);
+      border:1px solid rgba(255,255,255,0.08);
+      position:relative;
+      z-index:2;
+    }
+    header{text-align:center;margin-bottom:20px;position:relative;}
+    h1{
+      margin:0;
+      font-size:30px;
+      font-weight:800;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    h1 span{
+      color:var(--accent3);
+      font-size:34px;
+      text-shadow:0 0 10px rgba(236,72,153,0.6);
+    }
+
+    p.lead{opacity:0.85;margin-top:8px;font-size:16px}
+
+    /* الزر الخاص بالقائمة */
+    .menu-btn{
+      padding:12px 18px;
+      border-radius:14px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+      font-size:15px;
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:white;
+      transition:transform .15s ease, box-shadow .15s ease;
+      box-shadow:0 6px 15px rgba(0,0,0,0.5);
+    }
+    .menu-btn:hover{transform:scale(1.05)}
+
+    /* القائمة الجانبية */
+    .sidebar{
+      position:fixed;
+      top:0;
+      right:-260px;
+      width:240px;
+      height:100%;
+      background:rgba(255,255,255,0.1);
+      backdrop-filter:blur(12px);
+      box-shadow:-5px 0 15px rgba(0,0,0,0.5);
+      border-left:1px solid rgba(255,255,255,0.1);
+      transition:right 0.4s ease;
+      z-index:20;
+      padding:24px 16px;
+    }
+    .sidebar.open{right:0;}
+    .sidebar h2{
+      text-align:center;
+      margin:0 0 16px 0;
+      color:var(--accent3);
+    }
+    .day-btn{
+      display:block;
+      width:100%;
+      text-align:center;
+      padding:10px 0;
+      margin:6px 0;
+      border-radius:12px;
+      border:none;
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      transition:background .2s;
+    }
+    .day-btn:hover{background:var(--accent3);}
+    .day-btn.active{background:var(--accent3);}
+    .return-btn{
+      display:block;
+      width:100%;
+      margin-top:20px;
+      padding:10px 0;
+      border-radius:12px;
+      border:none;
+      background:linear-gradient(90deg,var(--accent2),var(--accent1));
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      transition:transform .2s;
+    }
+    .return-btn:hover{transform:scale(1.05);}
+    
+    .input-row{display:flex;gap:10px;margin-top:20px}
+    input{
+      flex:1;padding:12px 14px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.1);
+      background:var(--card);color:#fff;font-size:15px;
+    }
+    input:focus{outline:none;border-color:var(--accent2)}
+
+    .btn{
+      padding:12px 18px;border-radius:14px;border:none;cursor:pointer;
+      font-weight:700;font-size:15px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white;
+      transition:transform .15s ease, box-shadow .15s ease;
+      box-shadow:0 6px 15px rgba(0,0,0,0.5);
+    }
+    .btn:active{transform:scale(0.96)}
+    .btn.secondary{
+      background:transparent;
+      border:1px solid var(--accent2);
+      color:var(--accent2);
+      box-shadow:none;
+    }
+
+    /* صف الأزرار تحت */
+    .bottom-row{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      margin-top:18px;
+    }
+
+    .task-row{
+      display:flex;gap:12px;align-items:center;
+      margin-top:14px;justify-content:space-between;
+      opacity:0;transform:translateY(20px);
+      animation:fadeInUp 0.5s forwards;
+    }
+    @keyframes fadeInUp{to{opacity:1;transform:translateY(0)}}
+    .task-btn{
+      flex:1;
+      padding:12px 18px;
+      border-radius:14px;
+      border:none;
+      font-weight:700;
+      font-size:15px;
+      color:#fff;
+      cursor:pointer;
+      transition:transform .15s ease;
+    }
+    .task-btn.done{opacity:0.75;text-decoration:line-through}
+    .delete-btn{
+      background:transparent;
+      border:none;
+      cursor:pointer;
+      font-size:18px;
+      color:#f87171;
+      transition:transform .15s ease;
+    }
+    .delete-btn:hover{transform:scale(1.2)}
+
+    .progress-container{
+      margin-top:20px;background:var(--glass);
+      border-radius:12px;overflow:hidden;height:20px;position:relative;
+    }
+    .progress-bar{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      transition:width 0.4s ease;
+    }
+    .progress-text{
+      position:absolute;top:0;left:50%;transform:translateX(-50%);
+      font-size:13px;font-weight:700;color:#fff;
+    }
+
+    .pulse{animation:pulse 0.6s ease;}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+    .flying-emoji{
+      position:absolute;
+      font-size:28px;
+      bottom:20px;
+      left:50%;
+      transform:translateX(-50%);
+      animation:flyUp 2.5s ease forwards;
+      z-index:1;
+      pointer-events:none;
+    }
+    .flying-emoji.left{animation:flyUpLeft 2.5s ease forwards;}
+    .flying-emoji.center{animation:flyUp 2.5s ease forwards;}
+    .flying-emoji.right{animation:flyUpRight 2.5s ease forwards;}
+    @keyframes flyUp{0%{opacity:1;transform:translateX(-50%) translateY(0) scale(1);}100%{opacity:0;transform:translateX(-50%) translateY(-200px) scale(1.5);}}
+    @keyframes flyUpLeft{0%{opacity:1;transform:translateX(-50%) translateY(0) rotate(-10deg);}100%{opacity:0;transform:translateX(-120%) translateY(-200px) rotate(-25deg);}}
+    @keyframes flyUpRight{0%{opacity:1;transform:translateX(-50%) translateY(0) rotate(10deg);}100%{opacity:0;transform:translateX(20%) translateY(-200px) rotate(25deg);}}
+
+    footer{margin-top:25px;text-align:center;color:rgba(230,238,248,0.6);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="sidebar" id="sidebar">
+    <h2>أيام الأسبوع</h2>
+    <button class="day-btn">الأحد</button>
+    <button class="day-btn">الاثنين</button>
+    <button class="day-btn">الثلاثاء</button>
+    <button class="day-btn">الأربعاء</button>
+    <button class="day-btn">الخميس</button>
+    <button class="day-btn">الجمعة</button>
+    <button class="day-btn">السبت</button>
+    <button class="return-btn" id="returnToday">🔄 العودة لليوم الحالي</button>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1>قائمة مهام <span>آلاء</span> ✨</h1>
+      <p class="lead" id="leadText">يلا يا برينسس 🌸 دي مهام يومك الجميل!</p>
+    </header>
+
+    <div class="input-row">
+      <input id="taskInput" type="text" placeholder="اكتبي مهمتك هنا..." />
+      <button id="addTask" class="btn">➕ إضافة</button>
+    </div>
+
+    <div class="progress-container">
+      <div id="progressBar" class="progress-bar"></div>
+      <div id="progressText" class="progress-text">0%</div>
+    </div>
+
+    <div id="tasks"></div>
+
+    <!-- 🔹 الأزرار في صف واحد -->
+    <div class="bottom-row">
+      <button id="clearTasks" class="btn secondary">🗑 مسح جميع المهام</button>
+      <button class="menu-btn" id="menuBtn">📅 قائمة الأيام</button>
+    </div>
+
+    <footer>حقوق النشر &copy; ABDO_HMADA</footer>
+  </div>
+
+  <audio id="successSound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+
+  <script>
+    const taskInput=document.getElementById("taskInput");
+    const addTaskBtn=document.getElementById("addTask");
+    const tasksDiv=document.getElementById("tasks");
+    const clearBtn=document.getElementById("clearTasks");
+    const progressBar=document.getElementById("progressBar");
+    const progressText=document.getElementById("progressText");
+    const successSound=document.getElementById("successSound");
+    const menuBtn=document.getElementById("menuBtn");
+    const sidebar=document.getElementById("sidebar");
+    const leadText=document.getElementById("leadText");
+    const daysBtns=document.querySelectorAll(".day-btn");
+    const returnBtn=document.getElementById("returnToday");
+
+    const gradients=[
+      "linear-gradient(90deg,#8b5cf6,#06b6d4)",
+      "linear-gradient(90deg,#06b6d4,#10b981)",
+      "linear-gradient(90deg,#ec4899,#f472b6)",
+      "linear-gradient(90deg,#ec4899,#8b5cf6)",
+      "linear-gradient(90deg,#3b82f6,#06b6d4)"
+    ];
+
+    // ✅ تعديل حساب اليوم بالتوقيت المحلي (مصر)
+    function getToday(){
+      const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+      const now=new Date().toLocaleString("en-US",{timeZone:"Africa/Cairo"});
+      return days[new Date(now).getDay()];
+    }
+
+    let currentDay=getToday();
+
+    menuBtn.onclick=()=> sidebar.classList.toggle("open");
+
+    returnBtn.onclick=()=>{
+      currentDay=getToday();
+      daysBtns.forEach(b=>b.classList.remove("active"));
+      daysBtns[["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"].indexOf(currentDay)].classList.add("active");
+      sidebar.classList.remove("open");
+      document.title=`مهام آلاء — ${currentDay}`;
+      leadText.textContent=`يلا يا برينسس 🌸 دي مهام يوم ${currentDay}!`;
+      loadTasks();
+    };
+
+    daysBtns.forEach(btn=>{
+      btn.onclick=()=>{
+        daysBtns.forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        currentDay=btn.textContent;
+        sidebar.classList.remove("open");
+        document.title=`مهام آلاء — ${currentDay}`;
+        leadText.textContent=`يلا يا برينسس 🌸 دي مهام يوم ${currentDay}!`;
+        loadTasks();
+      };
+    });
+
+    function getKey(){return "dailyTasks_"+currentDay;}
+
+    function loadTasks(){
+      tasksDiv.innerHTML="";
+      let tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+      tasks.sort((a,b)=>a.done - b.done);
+      localStorage.setItem(getKey(),JSON.stringify(tasks));
+      tasks.forEach((t,i)=>renderTask(t.text,t.done,i));
+      updateProgress();
+    }
+
+    function renderTask(text,done,index){
+      const row=document.createElement("div");
+      row.className="task-row";
+      const btn=document.createElement("button");
+      btn.className="task-btn"+(done?" done":"");
+      btn.textContent=text;
+      btn.style.background=gradients[index%gradients.length];
+      btn.onclick=()=>toggleTask(index,btn);
+      btn.ondblclick=()=>{
+        const newText=prompt("عدّلي المهمة:",text);
+        if(newText){
+          const tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+          tasks[index].text=newText;
+          localStorage.setItem(getKey(),JSON.stringify(tasks));
+          loadTasks();
+        }
+      };
+      const del=document.createElement("button");
+      del.className="delete-btn";
+      del.innerHTML="🗑";
+      del.onclick=()=>deleteTask(index);
+      row.appendChild(btn);
+      row.appendChild(del);
+      tasksDiv.appendChild(row);
+    }
+
+    function addTask(text){
+      if(!text.trim()) return;
+      const tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+      tasks.push({text,done:false});
+      localStorage.setItem(getKey(),JSON.stringify(tasks));
+      loadTasks();
+      spawnEmoji(["📝","🌸"]);
+    }
+
+    function toggleTask(index,btn){
+      const tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+      tasks[index].done=!tasks[index].done;
+      localStorage.setItem(getKey(),JSON.stringify(tasks));
+      loadTasks();
+      successSound.currentTime=0;
+      successSound.play();
+      btn.classList.add("pulse");
+      setTimeout(()=>btn.classList.remove("pulse"),600);
+      spawnEmoji(["✨","🌷","💖"]);
+    }
+
+    function deleteTask(index){
+      const tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+      tasks.splice(index,1);
+      localStorage.setItem(getKey(),JSON.stringify(tasks));
+      loadTasks();
+    }
+
+    function clearTasks(){
+      localStorage.removeItem(getKey());
+      loadTasks();
+    }
+
+    function updateProgress(){
+      const tasks=JSON.parse(localStorage.getItem(getKey())||"[]");
+      if(tasks.length===0){progressBar.style.width="0%";progressText.textContent="0%";return;}
+      const doneCount=tasks.filter(t=>t.done).length;
+      const percent=Math.round((doneCount/tasks.length)*100);
+      progressBar.style.width=percent+"%";
+      progressText.textContent=percent+"%";
+    }
+
+    function spawnEmoji(list){
+      const positions=["left","center","right"];
+      list.forEach((emoji,i)=>{
+        const span=document.createElement("span");
+        span.className="flying-emoji "+positions[i%positions.length];
+        span.textContent=emoji;
+        document.body.appendChild(span);
+        setTimeout(()=>span.remove(),2500);
+      });
+    }
+
+    addTaskBtn.onclick=()=>{addTask(taskInput.value);taskInput.value="";};
+    clearBtn.onclick=clearTasks;
+    taskInput.addEventListener("keypress",(e)=>{
+      if(e.key==="Enter"){addTask(taskInput.value);taskInput.value="";}
+    });
+
+    loadTasks();
+  </script>
+</body>
+</html>
